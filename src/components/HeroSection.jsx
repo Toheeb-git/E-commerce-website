@@ -1,0 +1,126 @@
+import { HiOutlineShoppingBag } from "react-icons/hi";
+import { FaUser } from "react-icons/fa";
+import logo from "../assets/netflix logo.png";
+import logo2 from "../assets/logo.png"
+import { SiCookiecutter } from "react-icons/si";
+import { useState } from "react";
+import { IoMdMenu } from "react-icons/io";
+import { IoClose } from "react-icons/io5";
+import { Link } from "react-router-dom";
+import { Typewriter } from "react-simple-typewriter";
+import { AuthUser } from "../Context/AuthContext";
+import { useUser } from "../Context/UserContext";
+
+const HeroSection = () =>{
+//    const [count, setCount] = useState (0);
+//    const increment = () => {
+//     if (count < 99) {
+//         setCount(count + 1);
+//     }
+//    }
+//    const decrement = () => {
+//     if (count > 0) {
+//         setCount(count - 1);
+//     }
+//    }
+//      const reset = () => {
+//      setCount(count = 0)
+//      }
+  const [isWinter, setIsWinter] = useState (false);
+  const [showMobileNav, setShowMobileNav] = useState(false)
+  const winter = () => {
+    setIsWinter(!isWinter)
+  };
+  const mobileNav = () => {
+    setShowMobileNav(!showMobileNav)
+  };
+const {userAuth} = AuthUser()
+const {user} = useUser()
+    return(
+        <>
+         <section className=" relative h-screen bg-red-300 bg-[url('https://websitedemos.net/brandstore-02/wp-content/uploads/sites/150/2019/12/home-new-bg-free-img.jpg')] bg-fixed bg-cover bg-center">
+            <div className="absolute inset-0 bg-blue-400 opacity-10"></div>
+            <nav className="flex justify-between bg-black bg-opacity-5 p-6 items-center text-white">
+                <div className="flex p-4 text-white z-10">
+                    <img src={logo2}alt="Logo" className="w-40"/>
+                    <ul className="lg:flex hidden gap-4 p-3 font-semibold uppercase">
+                    <li className="cursor-pointer text-decoration-none"><a href="#">Everything</a></li>
+                    <li className="cursor-pointer text-decoration-none"><a href="#">Women</a></li>
+                    <li className="cursor-pointer text-decoration-none"><a href="#">Men</a></li>
+                    <li className="cursor-pointer text-decoration-none"><a href="#">Accessories</a></li>
+                </ul>
+                </div>
+               
+             <div className="lg:flex hidden items-center gap-6 z-10">
+                <ul className="flex gap-6 text-white p-4 uppercase">
+                    <li>About</li>
+                    <li>Contact</li>
+                    <span className="font-semibold ml-4">$0.00</span>
+                    {/* <span className="">{user}</span> */}
+                   <img className="w-[80px] h-[80px] rounded-full" src={userAuth} alt="profile"/>
+                    <div className="relative">
+                        <HiOutlineShoppingBag className="text-xl" />
+                        <div className=" top-[-10px] right-[-10px] absolute bg-white size-5 rounded-full text-black text-center text-sm">
+                            0
+                            </div>
+                        </div>
+                    <FaUser className="text-white text-xl hidden" />
+                    <Link to= "/auth">
+                    <button>LOGIN</button>
+                    </Link>
+                    <button onClick={mobileNav} className={showMobileNav ?`bg-white text-black text-4xl p-2 z-[1000] lg:hidden flex` :
+                         `bg-black text-white p-2 z-[1000] lg:hidden flex`}>
+                       { showMobileNav? <IoClose className="text-xl" /> : <IoMdMenu className="text-xl" />}
+                    </button>
+                </ul>
+             </div>
+            </nav>
+            <div className="h-[80%] w-full flex items-center relative">
+                <div className="text-white px-6 space-y-6">
+                    <h1 className="text-6xl font-semibold">Raining Offers For <br/>
+                    <Typewriter
+                    words={["Hot Summer", "Cold Winter"]}
+                    loop={0}
+                    cursor
+                    cursorStyle ="!"
+                    typeSpeed={70}
+                    delaySpeed={50}
+                    deleteSpeed={4000}
+                    />
+                    </h1>
+                <h4 className="text-2xl font-semibold">25% Off On All Products</h4>
+                 <div className="space-x-4">
+                 <button
+                  onClick={winter} className="bg-white text-black py-4 px-5 font-semibold cursor-pointer hover:bg-black hover:text-white">SHOP NOW</button>
+                    <button className="border-2 border-white py-[14px] px-5 cursor-pointer hover:bg-white hover:text-black font-semibold">FIND MORE</button>
+                </div>
+                </div>
+                <h4 className="bg-white font-semibold px-4 py-4 absolute right-0 top-14 position-fixed flex items-center gap-2 cursor-pointer hover:text-blue-500"><SiCookiecutter /> Customize</h4>
+            </div>
+
+
+            {showMobileNav && (<nav className="absolute top-0 bg-white right-0 w-[90%] h-screen z-500">
+                <div className="space-y-10 text-xl px-4 py-24 font-semibold uppercase">
+                    <FaUser className="text-2xl" />
+                    <p>Everything</p>
+                     <p>Women</p>
+                      <p>Men</p>
+                       <p>Accesories</p>
+                       <div className="text-sm space-y-10 pt-10">
+                         <p>about</p>
+                          <p>Contact us</p>
+                       </div>
+                </div>
+            </nav>)}
+            </section>
+            
+          
+            </>
+            
+        
+           
+    )
+}
+ 
+ 
+export default HeroSection
